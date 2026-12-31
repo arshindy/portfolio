@@ -143,6 +143,7 @@
 
     .nav-hud button,
     .nav-hud .hud-btn {
+    .nav-hud button {
       background: #FF4D00;
       color: #FFFFFF;
       border: none;
@@ -161,17 +162,8 @@
       width: 26px;
       padding: 0;
     }
-    .nav-hud button:hover,
-    .nav-hud .hud-btn:hover {
+    .nav-hud button:hover {
       background: #1A47FF;
-    }
-    .nav-hud .hud-secondary {
-      background: #1F1F1F;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-    .nav-hud .hud-secondary:hover {
-      background: #1A47FF;
-      border-color: #1A47FF;
     }
 
     /* Status toast message */
@@ -188,100 +180,6 @@
       font-size: 12px;
       letter-spacing: 0.06em;
       display: none;
-    }
-
-    /* Compact floating POSISI fine-tuning panel */
-    #pos-panel {
-      position: fixed;
-      right: 20px;
-      bottom: 68px;
-      z-index: 998;
-      width: 280px;
-      background: rgba(13, 13, 13, 0.96);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 8px;
-      padding: 14px;
-      font-size: 11px;
-      letter-spacing: 0.05em;
-      display: none;
-    }
-    #pos-panel.open {
-      display: block;
-    }
-    .pos-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      font-weight: bold;
-    }
-    .pos-close {
-      background: transparent;
-      color: #FFFFFF;
-      border: none;
-      cursor: pointer;
-      font-family: 'Courier New', monospace;
-      font-size: 14px;
-    }
-    .pos-tabs {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .pos-tab {
-      flex: 1;
-      padding: 6px;
-      background: #1A1A1A;
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 4px;
-      cursor: pointer;
-      font-family: 'Courier New', monospace;
-      font-size: 11px;
-    }
-    .pos-tab.active {
-      background: #FF4D00;
-      border-color: #FF4D00;
-      font-weight: bold;
-    }
-    .pos-row {
-      margin-bottom: 8px;
-    }
-    .pos-label {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 3px;
-      color: rgba(255, 255, 255, 0.85);
-    }
-    .pos-row input[type="range"] {
-      width: 100%;
-      accent-color: #FF4D00;
-      cursor: pointer;
-    }
-    .pos-actions {
-      display: flex;
-      gap: 6px;
-      margin-top: 12px;
-    }
-    .pos-actions button {
-      flex: 1;
-      padding: 7px;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      font-family: 'Courier New', monospace;
-      font-size: 11px;
-      font-weight: bold;
-      color: #FFFFFF;
-      background: #1A47FF;
-    }
-    .pos-actions button.reset-btn {
-      background: #2A2A2A;
-    }
-    .pos-actions button:hover {
-      opacity: 0.9;
     }
   </style>
 </head>
@@ -335,19 +233,19 @@
       <div class="slide-fallback"><span>SLIDE 11 / 23 — VIDEO PRODUCTION</span><small>slides/slide-11.jpg</small></div>
       <div class="slide-stage" style="background-image:url('slides/slide-11.jpg')">
         <canvas class="slide-canvas"></canvas>
-        <div class="video-slot" data-group="11" data-idx="0" style="top: 20.2%; left: 41.1%; width: 18.6%; height: 59.4%;">
+        <div class="video-slot" style="top: 20.2%; left: 41.0%; width: 19.0%; height: 59.4%; border-radius: 4px;">
           <video controls playsinline>
             <source src="videos/yamaha-01.mp4" type="video/mp4" />
           </video>
           <label class="upload-btn">UPLOAD MP4<input type="file" accept="video/mp4" hidden /></label>
         </div>
-        <div class="video-slot" data-group="11" data-idx="1" style="top: 20.2%; left: 60.3%; width: 18.6%; height: 59.4%;">
+        <div class="video-slot" style="top: 20.2%; left: 60.3%; width: 19.0%; height: 59.4%; border-radius: 4px;">
           <video controls playsinline>
             <source src="videos/yamaha-02.mp4" type="video/mp4" />
           </video>
           <label class="upload-btn">UPLOAD MP4<input type="file" accept="video/mp4" hidden /></label>
         </div>
-        <div class="video-slot" data-group="11" data-idx="2" style="top: 20.2%; left: 79.5%; width: 18.6%; height: 59.4%;">
+        <div class="video-slot" style="top: 20.2%; left: 79.6%; width: 19.0%; height: 59.4%; border-radius: 4px;">
           <video controls playsinline>
             <source src="videos/yamaha-03.mp4" type="video/mp4" />
           </video>
@@ -361,25 +259,25 @@
       <div class="slide-fallback"><span>SLIDE 12 / 23 — MOTION GRAPHIC</span><small>slides/slide-12.jpg</small></div>
       <div class="slide-stage" style="background-image:url('slides/slide-12.jpg')">
         <canvas class="slide-canvas"></canvas>
-        <div class="video-slot" data-group="12" data-idx="0" style="top: 28.6%; left: 8.0%; width: 20.5%; height: 64.5%;">
+        <div class="video-slot" style="top: 28.6%; left: 8.0%; width: 20.5%; height: 64.5%; border-radius: 0;">
           <video autoplay loop muted playsinline controls>
             <source src="videos/motion-01.mp4" type="video/mp4" />
           </video>
           <label class="upload-btn">UPLOAD MP4<input type="file" accept="video/mp4" hidden /></label>
         </div>
-        <div class="video-slot" data-group="12" data-idx="1" style="top: 28.6%; left: 29.1%; width: 20.5%; height: 64.5%;">
+        <div class="video-slot" style="top: 28.6%; left: 29.1%; width: 20.5%; height: 64.5%; border-radius: 0;">
           <video autoplay loop muted playsinline controls>
             <source src="videos/motion-02.mp4" type="video/mp4" />
           </video>
           <label class="upload-btn">UPLOAD MP4<input type="file" accept="video/mp4" hidden /></label>
         </div>
-        <div class="video-slot" data-group="12" data-idx="2" style="top: 28.6%; left: 50.2%; width: 20.5%; height: 64.5%;">
+        <div class="video-slot" style="top: 28.6%; left: 50.2%; width: 20.5%; height: 64.5%; border-radius: 0;">
           <video autoplay loop muted playsinline controls>
             <source src="videos/motion-03.mp4" type="video/mp4" />
           </video>
           <label class="upload-btn">UPLOAD MP4<input type="file" accept="video/mp4" hidden /></label>
         </div>
-        <div class="video-slot" data-group="12" data-idx="3" style="top: 28.6%; left: 71.3%; width: 20.5%; height: 64.5%;">
+        <div class="video-slot" style="top: 28.6%; left: 71.3%; width: 20.5%; height: 64.5%; border-radius: 0;">
           <video autoplay loop muted playsinline controls>
             <source src="videos/motion-04.mp4" type="video/mp4" />
           </video>
@@ -438,52 +336,11 @@
   <!-- Status Toast -->
   <div id="toast"></div>
 
-  <!-- Compact Live Position Fine-Tuning Panel -->
-  <div id="pos-panel" aria-label="Position Fine-Tuning Panel">
-    <div class="pos-header">
-      <span>POSISI SLOT VIDEO (%)</span>
-      <button class="pos-close" id="pos-close" aria-label="Close">×</button>
-    </div>
-    <div class="pos-tabs">
-      <button class="pos-tab active" data-target="11">SLIDE 11 (3)</button>
-      <button class="pos-tab" data-target="12">SLIDE 12 (4)</button>
-    </div>
-    <div class="pos-row">
-      <div class="pos-label"><span>TOP</span><span id="val-top">20.2%</span></div>
-      <input type="range" id="rng-top" min="0" max="60" step="0.1" value="20.2" />
-    </div>
-    <div class="pos-row">
-      <div class="pos-label"><span>LEFT</span><span id="val-left">41.1%</span></div>
-      <input type="range" id="rng-left" min="0" max="60" step="0.1" value="41.1" />
-    </div>
-    <div class="pos-row">
-      <div class="pos-label"><span>WIDTH</span><span id="val-width">18.6%</span></div>
-      <input type="range" id="rng-width" min="10" max="35" step="0.1" value="18.6" />
-    </div>
-    <div class="pos-row">
-      <div class="pos-label"><span>HEIGHT</span><span id="val-height">59.4%</span></div>
-      <input type="range" id="rng-height" min="20" max="90" step="0.1" value="59.4" />
-    </div>
-    <div class="pos-row">
-      <div class="pos-label"><span>GAP</span><span id="val-gap">0.6%</span></div>
-      <input type="range" id="rng-gap" min="-1" max="5" step="0.1" value="0.6" />
-    </div>
-    <div class="pos-actions">
-      <button id="pos-copy">COPY CSS</button>
-      <button id="pos-reset" class="reset-btn">RESET</button>
-    </div>
-  </div>
-
   <!-- Floating Navigation HUD -->
   <div class="nav-hud">
     <button class="arrow-btn" onclick="go(-1)" aria-label="Previous">↑</button>
     <span id="counter">01 / 23</span>
     <button class="arrow-btn" onclick="go(1)" aria-label="Next">↓</button>
-    <button class="hud-secondary" id="pos-toggle">POSISI</button>
-    <label class="hud-btn">
-      LOAD PDF
-      <input type="file" id="pdf-input" accept="application/pdf" hidden />
-    </label>
   </div>
 
   <script>
@@ -564,21 +421,6 @@
       showToast(`PDF READY: ${total} SLIDES LOADED`, 3000);
     }
 
-    document.getElementById('pdf-input').addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file || !window.pdfjsLib) return;
-
-      try {
-        showToast('LOADING PDF...', 0);
-        const buf = await file.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-        await renderPdfDocument(pdf);
-      } catch (err) {
-        showToast('FAILED TO RENDER PDF', 3500);
-        console.error(err);
-      }
-    });
-
     // Permanently auto-load 'portfolio.pdf' on page load
     window.addEventListener('DOMContentLoaded', async () => {
       if (!window.pdfjsLib) return;
@@ -587,7 +429,7 @@
         const pdf = await pdfjsLib.getDocument('portfolio.pdf').promise;
         await renderPdfDocument(pdf);
       } catch (err) {
-        showToast("Place 'portfolio.pdf' beside index.html or click LOAD PDF", 4000);
+        showToast("Place 'portfolio.pdf' beside index.html to display slides", 4000);
       }
     });
 
@@ -604,114 +446,6 @@
         video.play().catch(() => {});
         showToast(`VIDEO LOADED: ${file.name}`, 2500);
       });
-    });
-
-    // Live Position Fine-Tuning Panel
-    const defaults = {
-      11: { top: 20.2, left: 41.1, width: 18.6, height: 59.4, gap: 0.6 },
-      12: { top: 28.2, left: 7.7, width: 21.3, height: 64.2, gap: -0.2 }
-    };
-    const state = {
-      11: { ...defaults[11] },
-      12: { ...defaults[12] }
-    };
-    let activeGroup = 11;
-
-    const posPanel = document.getElementById('pos-panel');
-    const posToggle = document.getElementById('pos-toggle');
-    const posClose = document.getElementById('pos-close');
-    const rngTop = document.getElementById('rng-top');
-    const rngLeft = document.getElementById('rng-left');
-    const rngWidth = document.getElementById('rng-width');
-    const rngHeight = document.getElementById('rng-height');
-    const rngGap = document.getElementById('rng-gap');
-
-    function syncSliders() {
-      const s = state[activeGroup];
-      rngTop.value = s.top;
-      rngLeft.value = s.left;
-      rngWidth.value = s.width;
-      rngHeight.value = s.height;
-      rngGap.value = s.gap;
-      document.getElementById('val-top').textContent = `${s.top.toFixed(1)}%`;
-      document.getElementById('val-left').textContent = `${s.left.toFixed(1)}%`;
-      document.getElementById('val-width').textContent = `${s.width.toFixed(1)}%`;
-      document.getElementById('val-height').textContent = `${s.height.toFixed(1)}%`;
-      document.getElementById('val-gap').textContent = `${s.gap.toFixed(1)}%`;
-    }
-
-    function applyGroup(group) {
-      const s = state[group];
-      const slots = document.querySelectorAll(`.video-slot[data-group="${group}"]`);
-      slots.forEach((slot, i) => {
-        const left = s.left + i * (s.width + s.gap);
-        slot.style.top = `${s.top.toFixed(1)}%`;
-        slot.style.left = `${left.toFixed(1)}%`;
-        slot.style.width = `${s.width.toFixed(1)}%`;
-        slot.style.height = `${s.height.toFixed(1)}%`;
-      });
-    }
-
-    function onSliderInput() {
-      const s = state[activeGroup];
-      s.top = parseFloat(rngTop.value);
-      s.left = parseFloat(rngLeft.value);
-      s.width = parseFloat(rngWidth.value);
-      s.height = parseFloat(rngHeight.value);
-      s.gap = parseFloat(rngGap.value);
-      syncSliders();
-      applyGroup(activeGroup);
-    }
-
-    [rngTop, rngLeft, rngWidth, rngHeight, rngGap].forEach((el) => {
-      el.addEventListener('input', onSliderInput);
-    });
-
-    document.querySelectorAll('.pos-tab').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.pos-tab').forEach((t) => t.classList.remove('active'));
-        tab.classList.add('active');
-        activeGroup = parseInt(tab.dataset.target, 10);
-        syncSliders();
-        document.getElementById(`slide-${activeGroup}`).scrollIntoView({ behavior: 'auto', block: 'start' });
-        updateCounter();
-      });
-    });
-
-    posToggle.addEventListener('click', () => {
-      posPanel.classList.toggle('open');
-      if (posPanel.classList.contains('open')) {
-        syncSliders();
-      }
-    });
-
-    posClose.addEventListener('click', () => {
-      posPanel.classList.remove('open');
-    });
-
-    document.getElementById('pos-reset').addEventListener('click', () => {
-      state[activeGroup] = { ...defaults[activeGroup] };
-      syncSliders();
-      applyGroup(activeGroup);
-      showToast(`SLIDE ${activeGroup} RESET`, 1800);
-    });
-
-    document.getElementById('pos-copy').addEventListener('click', () => {
-      const s = state[activeGroup];
-      const count = activeGroup === 11 ? 3 : 4;
-      const lines = [];
-      for (let i = 0; i < count; i++) {
-        const left = (s.left + i * (s.width + s.gap)).toFixed(1);
-        lines.push(`Slot ${i + 1}: top: ${s.top.toFixed(1)}%; left: ${left}%; width: ${s.width.toFixed(1)}%; height: ${s.height.toFixed(1)}%;`);
-      }
-      const text = `/* Slide ${activeGroup} */\n${lines.join('\n')}`;
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast(`SLIDE ${activeGroup} CSS COPIED`, 2000);
     });
 
     updateCounter();
