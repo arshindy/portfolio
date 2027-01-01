@@ -194,20 +194,21 @@
       user-select: none;
     }
 
-    /* Bottom-right floating navigation HUD */
+    /* Bottom-center floating navigation HUD (enlarged) */
     .nav-hud {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
       z-index: 999;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
       background: rgba(13, 13, 13, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 8px 12px;
+      padding: 10px 16px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 14px;
       letter-spacing: 0.08em;
     }
 
@@ -215,39 +216,55 @@
       background: #FF4D00;
       color: #FFFFFF;
       border: none;
-      height: 26px;
-      padding: 0 10px;
+      height: 32px;
+      padding: 0 12px;
       border-radius: 999px;
       cursor: pointer;
       font-family: 'Courier New', monospace;
-      font-size: 11px;
+      font-size: 14px;
       font-weight: bold;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
     .nav-hud button.arrow-btn {
-      width: 26px;
+      width: 32px;
       padding: 0;
     }
     .nav-hud button:hover {
       background: #1A47FF;
     }
 
-    /* Status toast message */
+    /* Compact loading spinner & status toast at bottom-left */
     #toast {
       position: fixed;
       left: 20px;
       bottom: 20px;
       z-index: 1000;
-      background: rgba(13, 13, 13, 0.94);
+      background: rgba(13, 13, 13, 0.92);
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 6px;
-      padding: 8px 14px;
-      font-size: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 8px;
+      font-size: 11px;
       letter-spacing: 0.06em;
       display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #FF4D00;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
   </style>
 </head>
@@ -493,10 +510,10 @@
     </section>
   </main>
 
-  <!-- Status Toast -->
-  <div id="toast"></div>
+  <!-- Compact Loading Spinner / Status Toast (Bottom-Left) -->
+  <div id="toast" aria-live="polite"></div>
 
-  <!-- Floating Navigation HUD -->
+  <!-- Floating Navigation HUD (Bottom-Center) -->
   <div class="nav-hud">
     <button class="arrow-btn" onclick="go(-1)" aria-label="Previous">↑</button>
     <span id="counter">01 / 23</span>
@@ -515,10 +532,24 @@
     const toast = document.getElementById('toast');
     let toastTimer = null;
 
-    function showToast(msg, duration = 2600) {
-      toast.textContent = msg;
-      toast.style.display = 'block';
+    function showLoader() {
       clearTimeout(toastTimer);
+      toast.style.padding = '8px';
+      toast.innerHTML = '<span class="spinner" aria-label="Loading PDF"></span>';
+      toast.style.display = 'flex';
+    }
+
+    function hideLoader() {
+      clearTimeout(toastTimer);
+      toast.style.display = 'none';
+      toast.innerHTML = '';
+    }
+
+    function showToast(msg, duration = 3000) {
+      clearTimeout(toastTimer);
+      toast.style.padding = '8px 14px';
+      toast.textContent = msg;
+      toast.style.display = 'flex';
       if (duration > 0) {
         toastTimer = setTimeout(() => {
           toast.style.display = 'none';
@@ -624,7 +655,6 @@
     async function renderPdfDocument(pdf) {
       const total = Math.min(pdf.numPages, slides.length);
       for (let i = 1; i <= total; i++) {
-        showToast(`RENDERING SLIDE ${String(i).padStart(2, '0')} / ${total}...`, 0);
         const page = await pdf.getPage(i);
         const viewport = page.getViewport({ scale: 1.8 });
         const canvas = slides[i - 1].querySelector('.slide-canvas');
@@ -633,14 +663,14 @@
         canvas.height = viewport.height;
         await page.render({ canvasContext: ctx, viewport }).promise;
       }
-      showToast(`PDF READY: ${total} SLIDES LOADED`, 3000);
+      hideLoader();
     }
 
     // Permanently auto-load 'portfolio.pdf' on page load
     window.addEventListener('DOMContentLoaded', async () => {
       if (!window.pdfjsLib) return;
       try {
-        showToast('LOADING portfolio.pdf...', 0);
+        showLoader();
         const pdf = await pdfjsLib.getDocument('portfolio.pdf').promise;
         await renderPdfDocument(pdf);
       } catch (err) {
