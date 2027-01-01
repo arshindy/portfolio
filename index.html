@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -108,4 +107,250 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 10px 16px;
       border-radius: 999px;
-      font-size: 1
+      font-size: 14px;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-hud button {
+      background: #FF4D00;
+      color: #FFFFFF;
+      border: none;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-hud button.arrow-btn {
+      width: 32px;
+      padding: 0;
+    }
+    .nav-hud button:hover {
+      background: #1A47FF;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="deck" id="deck">
+    <!-- SLIDES 1 - 3 (tanpa angka 0) -->
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-1.jpg" alt="Slide 1" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-2.jpg" alt="Slide 2" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-3.jpg" alt="Slide 3" loading="lazy" /></div></section>
+
+    <!-- SLIDE 4: TABLE OF CONTENTS (6 transparent clickable boxes) -->
+    <section class="slide" id="slide-04">
+      <div class="slide-stage">
+        <img class="slide-img" src="slides/slide-4.jpg" alt="Slide 4 — Table of Contents" loading="lazy" />
+        <!-- 01 / PITCH DECK -->
+        <button class="toc-link" type="button" onclick="goToSlide(5)" aria-label="01 Pitch Deck"
+                style="top: 31.2%; left: 2.5%; width: 62.6%; height: 10.3%;"></button>
+        <!-- 02 / VISUAL IDENTITY -->
+        <button class="toc-link" type="button" onclick="goToSlide(8)" aria-label="02 Visual Identity"
+                style="top: 41.5%; left: 7.7%; width: 62.6%; height: 10.3%;"></button>
+        <!-- 03 / VIDEO & MOTION -->
+        <button class="toc-link" type="button" onclick="goToSlide(11)" aria-label="03 Video & Motion"
+                style="top: 51.8%; left: 12.9%; width: 62.6%; height: 10.3%;"></button>
+        <!-- 04 / SOCIAL MEDIA -->
+        <button class="toc-link" type="button" onclick="goToSlide(14)" aria-label="04 Social Media"
+                style="top: 62.1%; left: 18.1%; width: 62.6%; height: 10.3%;"></button>
+        <!-- 05 / WEBSITE DESIGN -->
+        <button class="toc-link" type="button" onclick="goToSlide(17)" aria-label="05 Website Design"
+                style="top: 72.4%; left: 23.3%; width: 62.6%; height: 10.3%;"></button>
+        <!-- 06 / PERSONAL ARTWORK -->
+        <button class="toc-link" type="button" onclick="goToSlide(20)" aria-label="06 Personal Artwork"
+                style="top: 82.7%; left: 28.5%; width: 62.6%; height: 10.3%;"></button>
+      </div>
+    </section>
+
+    <!-- SLIDES 5 - 10 -->
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-5.jpg" alt="Slide 5" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-6.jpg" alt="Slide 6" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-7.jpg" alt="Slide 7" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-8.jpg" alt="Slide 8" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-9.jpg" alt="Slide 9" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-10.jpg" alt="Slide 10 — DMBS" loading="lazy" /></div></section>
+
+    <!-- SLIDE 11: YAMAHA — VIDEO PRODUCTION (3 YouTube Shorts) -->
+    <section class="slide" id="slide-11">
+      <div class="slide-stage">
+        <img class="slide-img" src="slides/slide-11.jpg" alt="Slide 11 — Video Production" loading="lazy" />
+        <div class="video-slot" style="top: 20.2%; left: 41.0%; width: 19.0%; height: 59.4%; border-radius: 4px;">
+          <iframe src="https://www.youtube-nocookie.com/embed/grzeV6cHBIg?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 1" loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+        </div>
+        <div class="video-slot" style="top: 20.2%; left: 60.3%; width: 19.0%; height: 59.4%; border-radius: 4px;">
+          <iframe src="https://www.youtube-nocookie.com/embed/wPMCsr_cJn0?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 2" loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+        </div>
+        <div class="video-slot" style="top: 20.2%; left: 79.6%; width: 19.0%; height: 59.4%; border-radius: 4px;">
+          <iframe src="https://www.youtube-nocookie.com/embed/GqgvI74Ot4E?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 3" loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: MOTION GRAPHIC (4 YouTube Shorts) -->
+    <section class="slide" id="slide-12">
+      <div class="slide-stage">
+        <img class="slide-img" src="slides/slide-12.jpg" alt="Slide 12 — Motion Graphic" loading="lazy" />
+        <div class="video-slot" style="top: 28.6%; left: 8.0%; width: 20.5%; height: 64.5%; border-radius: 0;">
+          <iframe src="https://www.youtube-nocookie.com/embed/pmbY_V4BmRY?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 4" loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+        </div>
+        <div class="video-slot" style="top: 28.6%; left: 29.1%; width: 20.5%; height: 64.5%; border-radius: 0;">
+          <iframe src="https://www.youtube-nocookie.com/embed/xkMOcTgwm78?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 5" loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+        </div>
+        <div class="video-slot" style="top: 28.6%; left: 50.2%; width: 20.5%; height: 64.5%; border-radius: 0;">
+          <iframe src="https://www.youtube-nocookie.com/embed/pDuQtkLtmuc?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 6" loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+        </div>
+        <div class="video-slot" style="top: 28.6%; left: 71.3%; width: 20.5%; height: 64.5%; border-radius: 0;">
+          <iframe src="https://www.youtube-nocookie.com/embed/G9yF5h_3l0M?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 7" loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDES 13 - 16 -->
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-13.jpg" alt="Slide 13" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-14.jpg" alt="Slide 14" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-15.jpg" alt="Slide 15" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-16.jpg" alt="Slide 16" loading="lazy" /></div></section>
+
+    <!-- SLIDE 17: WEBSITE DESIGN (YouTube) -->
+    <section class="slide" id="slide-17">
+      <div class="slide-stage">
+        <img class="slide-img" src="slides/slide-17.jpg" alt="Slide 17 — Website Design" loading="lazy" />
+        <div class="video-slot" style="top: 26.8%; left: 45.0%; width: 45.8%; height: 46.9%; border-radius: 0; background: #000;">
+          <iframe src="https://www.youtube-nocookie.com/embed/NjIZVG3o6Pw?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 8" loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: WEBSITE DESIGN (YouTube) -->
+    <section class="slide" id="slide-18">
+      <div class="slide-stage">
+        <img class="slide-img" src="slides/slide-18.jpg" alt="Slide 18 — Website Design" loading="lazy" />
+        <div class="video-slot" style="top: 26.8%; left: 45.0%; width: 45.8%; height: 46.9%; border-radius: 0; background: #000;">
+          <iframe src="https://www.youtube-nocookie.com/embed/7iDr3pxIbDM?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 9" loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 19: WEBSITE DESIGN (YouTube) -->
+    <section class="slide" id="slide-19">
+      <div class="slide-stage">
+        <img class="slide-img" src="slides/slide-19.jpg" alt="Slide 19 — Website Design" loading="lazy" />
+        <div class="video-slot" style="top: 26.8%; left: 45.0%; width: 45.8%; height: 46.9%; border-radius: 0; background: #000;">
+          <iframe src="https://www.youtube-nocookie.com/embed/mmHUeQkLZT0?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 10" loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDES 20 - 23 -->
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-20.jpg" alt="Slide 20" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-21.jpg" alt="Slide 21" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-22.jpg" alt="Slide 22" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-23.jpg" alt="Slide 23" loading="lazy" /></div></section>
+  </main>
+
+  <!-- Floating Navigation HUD (Bottom-Center) -->
+  <div class="nav-hud">
+    <button class="arrow-btn" onclick="go(-1)" aria-label="Previous">↑</button>
+    <span id="counter">01 / 23</span>
+    <button class="arrow-btn" onclick="go(1)" aria-label="Next">↓</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+
+    function currentIndex() {
+      const mid = window.scrollY + window.innerHeight * 0.5;
+      let best = 0;
+      let minDist = Infinity;
+      slides.forEach((slide, i) => {
+        const rect = slide.getBoundingClientRect();
+        const center = window.scrollY + rect.top + rect.height * 0.5;
+        const d = Math.abs(center - mid);
+        if (d < minDist) {
+          minDist = d;
+          best = i;
+        }
+      });
+      return best;
+    }
+
+    function updateCounter() {
+      const idx = String(currentIndex() + 1).padStart(2, '0');
+      counter.textContent = `${idx} / ${slides.length}`;
+    }
+
+    function go(dir) {
+      const next = Math.max(0, Math.min(slides.length - 1, currentIndex() + dir));
+      slides[next].scrollIntoView({ behavior: 'auto', block: 'start' });
+      updateCounter();
+    }
+
+    function goToSlide(num) {
+      const idx = Math.max(0, Math.min(slides.length - 1, num - 1));
+      slides[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      updateCounter();
+    }
+
+    window.addEventListener('scroll', updateCounter, { passive: true });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        e.preventDefault();
+        go(1);
+      }
+      if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        go(-1);
+      }
+    });
+
+    updateCounter();
+  </script>
+</body>
+</html>
