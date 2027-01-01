@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -166,7 +167,7 @@
       display: block;
     }
 
-    /* Bottom-center floating navigation HUD (enlarged) */
+    /* Bottom-center floating navigation HUD (Desktop) */
     .nav-hud {
       position: fixed;
       left: 50%;
@@ -209,6 +210,28 @@
     .nav-hud button:hover {
       background: #1A47FF;
     }
+
+    /* Di layar HP pindah ke pojok kanan bawah */
+    @media (max-width: 767px) {
+      .nav-hud {
+        left: auto;
+        right: 16px;
+        bottom: 16px;
+        transform: none;
+        padding: 8px 12px;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .nav-hud button {
+        height: 28px;
+        font-size: 13px;
+      }
+
+      .nav-hud button.arrow-btn {
+        width: 28px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -218,7 +241,7 @@
     <div class="reminder-box">
       <span class="reminder-tag">PORTFOLIO</span>
       <h2>For the best experience, open on desktop.</h2>
-      <p>This portfolio is designed for widescreen displays with interactive videos. Open on a Desktop for the best viewing experience.</p>
+      <p>This portfolio is designed for desktop. Still on mobile? Open it in External Browser and turn your phone sideways for the best view.</p>
       <button class="reminder-btn" type="button" onclick="closeReminder()">CONTINUE →</button>
     </div>
   </div>
@@ -380,7 +403,7 @@
     <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-23.jpg" alt="Slide 23" loading="lazy" /></div></section>
   </main>
 
-  <!-- Floating Navigation HUD (Bottom-Center) -->
+  <!-- Floating Navigation HUD -->
   <div class="nav-hud">
     <button class="arrow-btn" onclick="go(-1)" aria-label="Previous">↑</button>
     <span id="counter">01 / 23</span>
