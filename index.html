@@ -103,27 +103,6 @@
       border: 0;
     }
 
-    /* Upload MP4 local button inside each video slot */
-    .upload-btn {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      z-index: 5;
-      background: rgba(13, 13, 13, 0.88);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-family: 'Courier New', monospace;
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-    }
-    .upload-btn:hover {
-      background: #FF4D00;
-      border-color: #FF4D00;
-    }
-
     /* Bottom-right floating navigation HUD */
     .nav-hud {
       position: fixed;
@@ -237,19 +216,44 @@
           <video controls playsinline>
             <source src="videos/video_1.mp4" type="video/mp4" />
           </video>
-          <label class="upload-btn">UPLOAD MP4<input type="file" accept="video/mp4" hidden /></label>
         </div>
         <div class="video-slot" style="top: 20.2%; left: 60.3%; width: 19.0%; height: 59.4%; border-radius: 4px;">
           <video controls playsinline>
             <source src="videos/video_2.mp4" type="video/mp4" />
           </video>
-          <label class="upload-btn">UPLOAD MP4<input type="file" accept="video/mp4" hidden /></label>
         </div>
         <div class="video-slot" style="top: 20.2%; left: 79.6%; width: 19.0%; height: 59.4%; border-radius: 4px;">
           <video controls playsinline>
             <source src="videos/video_3.mp4" type="video/mp4" />
           </video>
-          <label class="upload-btn">UPLOAD MP4<input type="file" accept="video/mp4" hidden /></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: MOTION GRAPHIC (4 flush solid vertical video slots) -->
+    <section class="slide" id="slide-12">
+      <div class="slide-fallback"><span>SLIDE 12 / 23 — MOTION GRAPHIC</span><small>slides/slide-12.jpg</small></div>
+      <div class="slide-stage" style="background-image:url('slides/slide-12.jpg')">
+        <canvas class="slide-canvas"></canvas>
+        <div class="video-slot" style="top: 28.6%; left: 8.0%; width: 20.5%; height: 64.5%; border-radius: 0;">
+          <video autoplay loop muted playsinline controls>
+            <source src="videos/motion-01.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="video-slot" style="top: 28.6%; left: 29.1%; width: 20.5%; height: 64.5%; border-radius: 0;">
+          <video autoplay loop muted playsinline controls>
+            <source src="videos/motion-02.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="video-slot" style="top: 28.6%; left: 50.2%; width: 20.5%; height: 64.5%; border-radius: 0;">
+          <video autoplay loop muted playsinline controls>
+            <source src="videos/motion-03.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="video-slot" style="top: 28.6%; left: 71.3%; width: 20.5%; height: 64.5%; border-radius: 0;">
+          <video autoplay loop muted playsinline controls>
+            <source src="videos/motion-04.mp4" type="video/mp4" />
+          </video>
         </div>
       </div>
     </section>
@@ -431,21 +435,6 @@
       } catch (err) {
         showToast("Place 'portfolio.pdf' beside index.html to display slides", 4000);
       }
-    });
-
-    // Local MP4 Upload Handler for Slides 11 & 12
-    document.querySelectorAll('.video-slot input[type="file"]').forEach((input) => {
-      const slot = input.closest('.video-slot');
-      const video = slot.querySelector('video');
-      input.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const url = URL.createObjectURL(file);
-        video.src = url;
-        video.load();
-        video.play().catch(() => {});
-        showToast(`VIDEO LOADED: ${file.name}`, 2500);
-      });
     });
 
     updateCounter();
