@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AR SHINDY — Portfolio 2027</title>
-  <!-- PDF.js CDN for client-side rendering -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -41,35 +39,11 @@
       overflow: hidden;
     }
 
-    /* Subtle centered fallback label behind stage */
-    .slide-fallback {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      color: rgba(255, 255, 255, 0.25);
-      font-size: 14px;
-      letter-spacing: 0.14em;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .slide-fallback small {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.16);
-    }
-
-    /* 1920x1080 stage (ringan di HP tanpa box-shadow berat) */
+    /* 1920x1080 stage */
     .slide-stage {
       position: relative;
       width: 100%;
       height: 100%;
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-      box-shadow: none;
       z-index: 1;
     }
 
@@ -79,16 +53,14 @@
       }
     }
 
-    /* PDF.js rendered canvas */
-    .slide-canvas {
-      position: absolute;
-      inset: 0;
+    /* JPG Slide Image */
+    .slide-img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
-      z-index: 1;
-      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     /* Transparent clickable Table of Contents buttons (Slide 4) */
@@ -256,62 +228,20 @@
     .nav-hud button:hover {
       background: #1A47FF;
     }
-
-    /* Compact loading spinner & status toast at bottom-left */
-    #toast {
-      position: fixed;
-      left: 20px;
-      bottom: 20px;
-      z-index: 1000;
-      background: rgba(13, 13, 13, 0.92);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 999px;
-      padding: 8px;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      display: none;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .spinner {
-      width: 18px;
-      height: 18px;
-      border: 2.5px solid rgba(255, 255, 255, 0.2);
-      border-top-color: #FF4D00;
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-      flex-shrink: 0;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
   </style>
 </head>
 <body>
 
   <main class="deck" id="deck">
     <!-- SLIDES 01 - 03 -->
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 01 / 23</span><small>slides/slide-01.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-01.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 02 / 23</span><small>slides/slide-02.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-02.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 03 / 23</span><small>slides/slide-03.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-03.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-01.jpg" alt="Slide 01" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-02.jpg" alt="Slide 02" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-03.jpg" alt="Slide 03" loading="lazy" /></div></section>
 
     <!-- SLIDE 04: TABLE OF CONTENTS (6 transparent clickable boxes) -->
     <section class="slide" id="slide-04">
-      <div class="slide-fallback"><span>SLIDE 04 / 23 — TABLE OF CONTENTS</span><small>slides/slide-04.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-04.jpg')">
-        <canvas class="slide-canvas"></canvas>
+      <div class="slide-stage">
+        <img class="slide-img" src="slides/slide-04.jpg" alt="Slide 04 — Table of Contents" loading="lazy" />
         <!-- 01 / PITCH DECK -->
         <button class="toc-link" type="button" onclick="goToSlide(5)" aria-label="01 Pitch Deck"
                 style="top: 31.2%; left: 2.5%; width: 62.6%; height: 10.3%;"></button>
@@ -334,38 +264,19 @@
     </section>
 
     <!-- SLIDES 05 - 10 -->
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 05 / 23</span><small>slides/slide-05.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-05.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 06 / 23</span><small>slides/slide-06.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-06.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 07 / 23</span><small>slides/slide-07.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-07.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 08 / 23</span><small>slides/slide-08.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-08.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 09 / 23</span><small>slides/slide-09.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-09.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 10 / 23 — DMBS</span><small>slides/slide-10.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-10.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-05.jpg" alt="Slide 05" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-06.jpg" alt="Slide 06" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-07.jpg" alt="Slide 07" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-08.jpg" alt="Slide 08" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-09.jpg" alt="Slide 09" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-10.jpg" alt="Slide 10 — DMBS" loading="lazy" /></div></section>
 
     <!-- SLIDE 11: YAMAHA — VIDEO PRODUCTION (3 solid vertical video slots) -->
     <section class="slide" id="slide-11">
-      <div class="slide-fallback"><span>SLIDE 11 / 23 — VIDEO PRODUCTION</span><small>slides/slide-11.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-11.jpg')">
-        <canvas class="slide-canvas"></canvas>
+      <div class="slide-stage">
+        <img class="slide-img" src="slides/slide-11.jpg" alt="Slide 11 — Video Production" loading="lazy" />
         <div class="video-slot" style="top: 20.2%; left: 41.0%; width: 19.0%; height: 59.4%; border-radius: 4px;">
-          <video playsinline>
+          <video playsinline preload="metadata">
             <source src="videos/video_1.mp4" type="video/mp4" />
           </video>
           <button class="play-btn" type="button" aria-label="Play video">
@@ -377,7 +288,7 @@
           </div>
         </div>
         <div class="video-slot" style="top: 20.2%; left: 60.3%; width: 19.0%; height: 59.4%; border-radius: 4px;">
-          <video playsinline>
+          <video playsinline preload="metadata">
             <source src="videos/video_2.mp4" type="video/mp4" />
           </video>
           <button class="play-btn" type="button" aria-label="Play video">
@@ -389,7 +300,7 @@
           </div>
         </div>
         <div class="video-slot" style="top: 20.2%; left: 79.6%; width: 19.0%; height: 59.4%; border-radius: 4px;">
-          <video playsinline>
+          <video playsinline preload="metadata">
             <source src="videos/video_3.mp4" type="video/mp4" />
           </video>
           <button class="play-btn" type="button" aria-label="Play video">
@@ -405,11 +316,10 @@
 
     <!-- SLIDE 12: MOTION GRAPHIC (4 flush solid vertical video slots) -->
     <section class="slide" id="slide-12">
-      <div class="slide-fallback"><span>SLIDE 12 / 23 — MOTION GRAPHIC</span><small>slides/slide-12.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-12.jpg')">
-        <canvas class="slide-canvas"></canvas>
+      <div class="slide-stage">
+        <img class="slide-img" src="slides/slide-12.jpg" alt="Slide 12 — Motion Graphic" loading="lazy" />
         <div class="video-slot" style="top: 28.6%; left: 8.0%; width: 20.5%; height: 64.5%; border-radius: 0;">
-          <video playsinline>
+          <video playsinline preload="metadata">
             <source src="videos/video_4.mp4" type="video/mp4" />
           </video>
           <button class="play-btn" type="button" aria-label="Play video">
@@ -421,7 +331,7 @@
           </div>
         </div>
         <div class="video-slot" style="top: 28.6%; left: 29.1%; width: 20.5%; height: 64.5%; border-radius: 0;">
-          <video playsinline>
+          <video playsinline preload="metadata">
             <source src="videos/video_5.mp4" type="video/mp4" />
           </video>
           <button class="play-btn" type="button" aria-label="Play video">
@@ -433,7 +343,7 @@
           </div>
         </div>
         <div class="video-slot" style="top: 28.6%; left: 50.2%; width: 20.5%; height: 64.5%; border-radius: 0;">
-          <video playsinline>
+          <video playsinline preload="metadata">
             <source src="videos/video_6.mp4" type="video/mp4" />
           </video>
           <button class="play-btn" type="button" aria-label="Play video">
@@ -445,7 +355,7 @@
           </div>
         </div>
         <div class="video-slot" style="top: 28.6%; left: 71.3%; width: 20.5%; height: 64.5%; border-radius: 0;">
-          <video playsinline>
+          <video playsinline preload="metadata">
             <source src="videos/video_7.mp4" type="video/mp4" />
           </video>
           <button class="play-btn" type="button" aria-label="Play video">
@@ -459,31 +369,18 @@
       </div>
     </section>
 
-    <!-- SLIDES 13 - 16 (Plain PDF background stages) -->
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 13 / 23</span><small>slides/slide-13.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-13.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 14 / 23</span><small>slides/slide-14.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-14.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 15 / 23</span><small>slides/slide-15.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-15.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 16 / 23</span><small>slides/slide-16.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-16.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
+    <!-- SLIDES 13 - 16 -->
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-13.jpg" alt="Slide 13" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-14.jpg" alt="Slide 14" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-15.jpg" alt="Slide 15" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-16.jpg" alt="Slide 16" loading="lazy" /></div></section>
 
-    <!-- SLIDE 17: WEBSITE DESIGN (Horizontal laptop screen video slot) -->
+    <!-- SLIDE 17: WEBSITE DESIGN -->
     <section class="slide" id="slide-17">
-      <div class="slide-fallback"><span>SLIDE 17 / 23 — WEBSITE DESIGN</span><small>slides/slide-17.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-17.jpg')">
-        <canvas class="slide-canvas"></canvas>
+      <div class="slide-stage">
+        <img class="slide-img" src="slides/slide-17.jpg" alt="Slide 17 — Website Design" loading="lazy" />
         <div class="video-slot" style="top: 26.8%; left: 45.0%; width: 45.8%; height: 46.9%; border-radius: 0; background: #000;">
-          <video muted playsinline style="object-fit: cover;">
+          <video muted playsinline preload="metadata" style="object-fit: cover;">
             <source src="videos/video_8.mp4" type="video/mp4" />
           </video>
           <button class="play-btn" type="button" aria-label="Play video">
@@ -497,13 +394,12 @@
       </div>
     </section>
 
-    <!-- SLIDE 18: WEBSITE DESIGN (Horizontal laptop screen video slot) -->
+    <!-- SLIDE 18: WEBSITE DESIGN -->
     <section class="slide" id="slide-18">
-      <div class="slide-fallback"><span>SLIDE 18 / 23 — WEBSITE DESIGN</span><small>slides/slide-18.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-18.jpg')">
-        <canvas class="slide-canvas"></canvas>
+      <div class="slide-stage">
+        <img class="slide-img" src="slides/slide-18.jpg" alt="Slide 18 — Website Design" loading="lazy" />
         <div class="video-slot" style="top: 26.8%; left: 45.0%; width: 45.8%; height: 46.9%; border-radius: 0; background: #000;">
-          <video muted playsinline style="object-fit: cover;">
+          <video muted playsinline preload="metadata" style="object-fit: cover;">
             <source src="videos/video_9.mp4" type="video/mp4" />
           </video>
           <button class="play-btn" type="button" aria-label="Play video">
@@ -517,13 +413,12 @@
       </div>
     </section>
 
-    <!-- SLIDE 19: WEBSITE DESIGN (Horizontal laptop screen video slot) -->
+    <!-- SLIDE 19: WEBSITE DESIGN -->
     <section class="slide" id="slide-19">
-      <div class="slide-fallback"><span>SLIDE 19 / 23 — WEBSITE DESIGN</span><small>slides/slide-19.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-19.jpg')">
-        <canvas class="slide-canvas"></canvas>
+      <div class="slide-stage">
+        <img class="slide-img" src="slides/slide-19.jpg" alt="Slide 19 — Website Design" loading="lazy" />
         <div class="video-slot" style="top: 26.8%; left: 45.0%; width: 45.8%; height: 46.9%; border-radius: 0; background: #000;">
-          <video muted playsinline style="object-fit: cover;">
+          <video muted playsinline preload="metadata" style="object-fit: cover;">
             <source src="videos/video_10.mp4" type="video/mp4" />
           </video>
           <button class="play-btn" type="button" aria-label="Play video">
@@ -537,27 +432,12 @@
       </div>
     </section>
 
-    <!-- SLIDES 20 - 23 (Plain PDF background stages) -->
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 20 / 23</span><small>slides/slide-20.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-20.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 21 / 23</span><small>slides/slide-21.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-21.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 22 / 23</span><small>slides/slide-22.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-22.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 23 / 23</span><small>slides/slide-23.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-23.jpg')"><canvas class="slide-canvas"></canvas></div>
-    </section>
+    <!-- SLIDES 20 - 23 -->
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-20.jpg" alt="Slide 20" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-21.jpg" alt="Slide 21" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-22.jpg" alt="Slide 22" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-23.jpg" alt="Slide 23" loading="lazy" /></div></section>
   </main>
-
-  <!-- Compact Loading Spinner / Status Toast (Bottom-Left) -->
-  <div id="toast" aria-live="polite"></div>
 
   <!-- Floating Navigation HUD (Bottom-Center) -->
   <div class="nav-hud">
@@ -567,41 +447,8 @@
   </div>
 
   <script>
-    // Configure PDF.js worker
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    }
-
     const slides = Array.from(document.querySelectorAll('.slide'));
     const counter = document.getElementById('counter');
-    const toast = document.getElementById('toast');
-    let toastTimer = null;
-
-    function showLoader() {
-      clearTimeout(toastTimer);
-      toast.style.padding = '8px';
-      toast.innerHTML = '<span class="spinner" aria-label="Loading PDF"></span>';
-      toast.style.display = 'flex';
-    }
-
-    function hideLoader() {
-      clearTimeout(toastTimer);
-      toast.style.display = 'none';
-      toast.innerHTML = '';
-    }
-
-    function showToast(msg, duration = 3000) {
-      clearTimeout(toastTimer);
-      toast.style.padding = '8px 14px';
-      toast.textContent = msg;
-      toast.style.display = 'flex';
-      if (duration > 0) {
-        toastTimer = setTimeout(() => {
-          toast.style.display = 'none';
-        }, duration);
-      }
-    }
 
     function currentIndex() {
       const mid = window.scrollY + window.innerHeight * 0.5;
@@ -699,64 +546,6 @@
       video.addEventListener('play', () => slot.classList.add('is-playing'));
       video.addEventListener('pause', () => slot.classList.remove('is-playing'));
       video.addEventListener('ended', () => slot.classList.remove('is-playing'));
-    });
-
-    // PDF.js Auto-Renderer ringan: render sekali, TIDAK dihapus saat scroll (tidak load ulang)
-    const isMobile = window.innerWidth < 768;
-    const renderScale = isMobile ? 0.75 : 1.2;
-    let pdfDoc = null;
-    const renderedPages = new Set();
-    let isRendering = false;
-
-    async function renderSingleSlide(pageNum) {
-      if (!pdfDoc || renderedPages.has(pageNum) || pageNum < 1 || pageNum > slides.length) return;
-      renderedPages.add(pageNum);
-      try {
-        const page = await pdfDoc.getPage(pageNum);
-        const viewport = page.getViewport({ scale: renderScale });
-        const canvas = slides[pageNum - 1].querySelector('.slide-canvas');
-        const ctx = canvas.getContext('2d', { alpha: false });
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-        await page.render({ canvasContext: ctx, viewport }).promise;
-      } catch (err) {
-        renderedPages.delete(pageNum);
-      }
-    }
-
-    // Prioritaskan render slide yang sedang dilihat
-    async function renderFrom(startPage) {
-      if (isRendering || !pdfDoc) return;
-      isRendering = true;
-      await renderSingleSlide(startPage);
-      if (startPage + 1 <= slides.length) await renderSingleSlide(startPage + 1);
-      isRendering = false;
-    }
-
-    const slideObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const idx = slides.indexOf(entry.target);
-          if (idx !== -1 && !renderedPages.has(idx + 1)) {
-            renderFrom(idx + 1);
-          }
-        }
-      });
-    }, { rootMargin: '250px 0px' });
-
-    // Permanently auto-load 'portfolio.pdf' on page load
-    window.addEventListener('DOMContentLoaded', async () => {
-      if (!window.pdfjsLib) return;
-      try {
-        showLoader();
-        pdfDoc = await pdfjsLib.getDocument('portfolio.pdf').promise;
-        await renderSingleSlide(1);
-        await renderSingleSlide(2);
-        hideLoader();
-        slides.forEach((slide) => slideObserver.observe(slide));
-      } catch (err) {
-        showToast("Place 'portfolio.pdf' beside index.html to display slides", 4000);
-      }
     });
 
     updateCounter();
