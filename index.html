@@ -84,6 +84,21 @@
       pointer-events: none;
     }
 
+    /* Transparent clickable Table of Contents buttons (Slide 4) */
+    .toc-link {
+      position: absolute;
+      display: block;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 5;
+      transition: background 0.18s ease;
+    }
+
+    .toc-link:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
     /* Solid #000 video overlay slot */
     .video-slot {
       position: absolute;
@@ -271,7 +286,7 @@
 <body>
 
   <main class="deck" id="deck">
-    <!-- SLIDES 01 - 10 (Plain PDF background stages) -->
+    <!-- SLIDES 01 - 03 -->
     <section class="slide">
       <div class="slide-fallback"><span>SLIDE 01 / 23</span><small>slides/slide-01.jpg</small></div>
       <div class="slide-stage" style="background-image:url('slides/slide-01.jpg')"><canvas class="slide-canvas"></canvas></div>
@@ -284,10 +299,34 @@
       <div class="slide-fallback"><span>SLIDE 03 / 23</span><small>slides/slide-03.jpg</small></div>
       <div class="slide-stage" style="background-image:url('slides/slide-03.jpg')"><canvas class="slide-canvas"></canvas></div>
     </section>
-    <section class="slide">
-      <div class="slide-fallback"><span>SLIDE 04 / 23</span><small>slides/slide-04.jpg</small></div>
-      <div class="slide-stage" style="background-image:url('slides/slide-04.jpg')"><canvas class="slide-canvas"></canvas></div>
+
+    <!-- SLIDE 04: TABLE OF CONTENTS (6 transparent clickable boxes) -->
+    <section class="slide" id="slide-04">
+      <div class="slide-fallback"><span>SLIDE 04 / 23 — TABLE OF CONTENTS</span><small>slides/slide-04.jpg</small></div>
+      <div class="slide-stage" style="background-image:url('slides/slide-04.jpg')">
+        <canvas class="slide-canvas"></canvas>
+        <!-- 01 / PITCH DECK -->
+        <button class="toc-link" type="button" onclick="goToSlide(5)" aria-label="01 Pitch Deck"
+                style="top: 31.2%; left: 2.5%; width: 62.6%; height: 10.3%;"></button>
+        <!-- 02 / VISUAL IDENTITY -->
+        <button class="toc-link" type="button" onclick="goToSlide(8)" aria-label="02 Visual Identity"
+                style="top: 41.5%; left: 7.7%; width: 62.6%; height: 10.3%;"></button>
+        <!-- 03 / VIDEO & MOTION -->
+        <button class="toc-link" type="button" onclick="goToSlide(11)" aria-label="03 Video & Motion"
+                style="top: 51.8%; left: 12.9%; width: 62.6%; height: 10.3%;"></button>
+        <!-- 04 / SOCIAL MEDIA -->
+        <button class="toc-link" type="button" onclick="goToSlide(14)" aria-label="04 Social Media"
+                style="top: 62.1%; left: 18.1%; width: 62.6%; height: 10.3%;"></button>
+        <!-- 05 / WEBSITE DESIGN -->
+        <button class="toc-link" type="button" onclick="goToSlide(17)" aria-label="05 Website Design"
+                style="top: 72.4%; left: 23.3%; width: 62.6%; height: 10.3%;"></button>
+        <!-- 06 / PERSONAL ARTWORK -->
+        <button class="toc-link" type="button" onclick="goToSlide(20)" aria-label="06 Personal Artwork"
+                style="top: 82.7%; left: 28.5%; width: 62.6%; height: 10.3%;"></button>
+      </div>
     </section>
+
+    <!-- SLIDES 05 - 10 -->
     <section class="slide">
       <div class="slide-fallback"><span>SLIDE 05 / 23</span><small>slides/slide-05.jpg</small></div>
       <div class="slide-stage" style="background-image:url('slides/slide-05.jpg')"><canvas class="slide-canvas"></canvas></div>
@@ -581,6 +620,12 @@
     function go(dir) {
       const next = Math.max(0, Math.min(slides.length - 1, currentIndex() + dir));
       slides[next].scrollIntoView({ behavior: 'auto', block: 'start' });
+      updateCounter();
+    }
+
+    function goToSlide(num) {
+      const idx = Math.max(0, Math.min(slides.length - 1, num - 1));
+      slides[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
       updateCounter();
     }
 
