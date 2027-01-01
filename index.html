@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -17,6 +18,34 @@
       color: #FFFFFF;
       font-family: 'Courier New', monospace;
       overflow-x: hidden;
+    }
+
+    /* Banner otomatis muncul hanya di browser internal Instagram */
+    #ig-banner {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: #FF4D00;
+      color: #FFFFFF;
+      padding: 10px 14px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    #ig-open-btn {
+      background: #0D0D0D;
+      color: #FFFFFF;
+      padding: 6px 10px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: bold;
+      white-space: nowrap;
     }
 
     /* Vertical stack of 23 flush slides (gap: 0) */
@@ -284,6 +313,12 @@
   </style>
 </head>
 <body>
+
+  <!-- Banner otomatis muncul hanya di browser internal Instagram -->
+  <div id="ig-banner">
+    <span>Buka di browser (Chrome/Safari) agar lebih lancar.</span>
+    <a id="ig-open-btn" href="#">BUKA</a>
+  </div>
 
   <main class="deck" id="deck">
     <!-- SLIDES 01 - 03 -->
@@ -560,6 +595,26 @@
   </div>
 
   <script>
+    // Deteksi in-app browser Instagram & tampilkan banner buka di browser eksternal
+    (function () {
+      const ua = navigator.userAgent || '';
+      if (!ua.includes('Instagram')) return;
+
+      const banner = document.getElementById('ig-banner');
+      const openBtn = document.getElementById('ig-open-btn');
+      const isAndroid = /Android/i.test(ua);
+
+      if (isAndroid) {
+        const url = window.location.href.replace(/^https?:\/\//, '');
+        openBtn.href = `intent://${url}#Intent;scheme=https;package=com.android.chrome;end;`;
+        banner.style.display = 'flex';
+      } else {
+        openBtn.style.display = 'none';
+        banner.querySelector('span').textContent = 'Ketuk ••• di kanan atas → Buka di Safari agar tidak blank.';
+        banner.style.display = 'flex';
+      }
+    })();
+
     // Configure PDF.js worker
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -677,10 +732,8 @@
         togglePlay();
       });
 
-      // Mencegah klik pada progress bar ikut men-toggle play/pause
       controls.addEventListener('click', (e) => e.stopPropagation());
 
-      // Geser maju / mundur video
       seekBar.addEventListener('input', (e) => {
         e.stopPropagation();
         if (video.duration) {
@@ -696,28 +749,51 @@
       video.addEventListener('ended', () => slot.classList.remove('is-playing'));
     });
 
-    // PDF.js Auto-Renderer
-    async function renderPdfDocument(pdf) {
-      const total = Math.min(pdf.numPages, slides.length);
-      for (let i = 1; i <= total; i++) {
-        const page = await pdf.getPage(i);
-        const viewport = page.getViewport({ scale: 1.8 });
-        const canvas = slides[i - 1].querySelector('.slide-canvas');
+    // PDF.js Auto-Renderer dengan Lazy Loading (hemat RAM untuk browser IG / HP)
+    const isMobile = window.innerWidth < 768;
+    const renderScale = isMobile ? 0.9 : 1.4;
+    let pdfDoc = null;
+    const renderedPages = new Set();
+
+    async function renderSingleSlide(pageNum) {
+      if (!pdfDoc || renderedPages.has(pageNum) || pageNum > slides.length) return;
+      renderedPages.add(pageNum);
+      try {
+        const page = await pdfDoc.getPage(pageNum);
+        const viewport = page.getViewport({ scale: renderScale });
+        const canvas = slides[pageNum - 1].querySelector('.slide-canvas');
         const ctx = canvas.getContext('2d');
         canvas.width = viewport.width;
         canvas.height = viewport.height;
         await page.render({ canvasContext: ctx, viewport }).promise;
+      } catch (err) {
+        renderedPages.delete(pageNum);
       }
-      hideLoader();
     }
+
+    const slideObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const idx = slides.indexOf(entry.target);
+          if (idx !== -1) {
+            renderSingleSlide(idx + 1);
+            if (idx > 0) renderSingleSlide(idx);
+            if (idx + 2 <= slides.length) renderSingleSlide(idx + 2);
+          }
+        }
+      });
+    }, { rootMargin: '600px 0px' });
 
     // Permanently auto-load 'portfolio.pdf' on page load
     window.addEventListener('DOMContentLoaded', async () => {
       if (!window.pdfjsLib) return;
       try {
         showLoader();
-        const pdf = await pdfjsLib.getDocument('portfolio.pdf').promise;
-        await renderPdfDocument(pdf);
+        pdfDoc = await pdfjsLib.getDocument('portfolio.pdf').promise;
+        await renderSingleSlide(1);
+        await renderSingleSlide(2);
+        hideLoader();
+        slides.forEach((slide) => slideObserver.observe(slide));
       } catch (err) {
         showToast("Place 'portfolio.pdf' beside index.html to display slides", 4000);
       }
