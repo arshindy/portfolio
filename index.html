@@ -84,7 +84,7 @@
       pointer-events: none;
     }
 
-    /* Solid #000 video overlay slot, sharp corners to fully cover PDF frames */
+    /* Solid #000 video overlay slot */
     .video-slot {
       position: absolute;
       overflow: hidden;
@@ -131,6 +131,67 @@
     .video-slot.is-playing .play-btn {
       opacity: 0;
       pointer-events: none;
+    }
+
+    /* Minimal bottom progress bar + time display (no fullscreen) */
+    .video-controls {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 18px 10px 8px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      cursor: default;
+    }
+
+    .video-slot:hover .video-controls,
+    .video-slot:not(.is-playing) .video-controls {
+      opacity: 1;
+    }
+
+    .seek-bar {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .seek-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #FF4D00;
+      cursor: pointer;
+    }
+
+    .seek-bar::-moz-range-thumb {
+      width: 11px;
+      height: 11px;
+      border: none;
+      border-radius: 50%;
+      background: #FF4D00;
+      cursor: pointer;
+    }
+
+    .time-label {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      color: #FFFFFF;
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+      user-select: none;
     }
 
     /* Bottom-right floating navigation HUD */
@@ -247,6 +308,10 @@
           <button class="play-btn" type="button" aria-label="Play video">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
           </button>
+          <div class="video-controls">
+            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
+            <span class="time-label">0:00 / 0:00</span>
+          </div>
         </div>
         <div class="video-slot" style="top: 20.2%; left: 60.3%; width: 19.0%; height: 59.4%; border-radius: 4px;">
           <video playsinline>
@@ -255,6 +320,10 @@
           <button class="play-btn" type="button" aria-label="Play video">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
           </button>
+          <div class="video-controls">
+            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
+            <span class="time-label">0:00 / 0:00</span>
+          </div>
         </div>
         <div class="video-slot" style="top: 20.2%; left: 79.6%; width: 19.0%; height: 59.4%; border-radius: 4px;">
           <video playsinline>
@@ -263,6 +332,10 @@
           <button class="play-btn" type="button" aria-label="Play video">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
           </button>
+          <div class="video-controls">
+            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
+            <span class="time-label">0:00 / 0:00</span>
+          </div>
         </div>
       </div>
     </section>
@@ -279,6 +352,10 @@
           <button class="play-btn" type="button" aria-label="Play video">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
           </button>
+          <div class="video-controls">
+            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
+            <span class="time-label">0:00 / 0:00</span>
+          </div>
         </div>
         <div class="video-slot" style="top: 28.6%; left: 29.1%; width: 20.5%; height: 64.5%; border-radius: 0;">
           <video playsinline>
@@ -287,6 +364,10 @@
           <button class="play-btn" type="button" aria-label="Play video">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
           </button>
+          <div class="video-controls">
+            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
+            <span class="time-label">0:00 / 0:00</span>
+          </div>
         </div>
         <div class="video-slot" style="top: 28.6%; left: 50.2%; width: 20.5%; height: 64.5%; border-radius: 0;">
           <video playsinline>
@@ -295,6 +376,10 @@
           <button class="play-btn" type="button" aria-label="Play video">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
           </button>
+          <div class="video-controls">
+            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
+            <span class="time-label">0:00 / 0:00</span>
+          </div>
         </div>
         <div class="video-slot" style="top: 28.6%; left: 71.3%; width: 20.5%; height: 64.5%; border-radius: 0;">
           <video playsinline>
@@ -303,6 +388,10 @@
           <button class="play-btn" type="button" aria-label="Play video">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
           </button>
+          <div class="video-controls">
+            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
+            <span class="time-label">0:00 / 0:00</span>
+          </div>
         </div>
       </div>
     </section>
@@ -337,6 +426,10 @@
           <button class="play-btn" type="button" aria-label="Play video">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
           </button>
+          <div class="video-controls">
+            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
+            <span class="time-label">0:00 / 0:00</span>
+          </div>
         </div>
       </div>
     </section>
@@ -353,6 +446,10 @@
           <button class="play-btn" type="button" aria-label="Play video">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
           </button>
+          <div class="video-controls">
+            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
+            <span class="time-label">0:00 / 0:00</span>
+          </div>
         </div>
       </div>
     </section>
@@ -369,6 +466,10 @@
           <button class="play-btn" type="button" aria-label="Play video">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
           </button>
+          <div class="video-controls">
+            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
+            <span class="time-label">0:00 / 0:00</span>
+          </div>
         </div>
       </div>
     </section>
@@ -464,10 +565,27 @@
       }
     });
 
-    // Custom centered Play/Pause video player (no native controls / no fullscreen)
+    // Helper format detik ke m:ss
+    function formatTime(sec) {
+      if (!isFinite(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    // Custom centered Play/Pause + seek bar (no fullscreen)
     document.querySelectorAll('.video-slot').forEach((slot) => {
       const video = slot.querySelector('video');
       const btn = slot.querySelector('.play-btn');
+      const controls = slot.querySelector('.video-controls');
+      const seekBar = slot.querySelector('.seek-bar');
+      const timeLabel = slot.querySelector('.time-label');
+
+      const updateTime = () => {
+        if (!video.duration) return;
+        seekBar.value = (video.currentTime / video.duration) * 100;
+        timeLabel.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+      };
 
       const togglePlay = () => {
         if (video.paused) {
@@ -483,6 +601,20 @@
         togglePlay();
       });
 
+      // Mencegah klik pada progress bar ikut men-toggle play/pause
+      controls.addEventListener('click', (e) => e.stopPropagation());
+
+      // Geser maju / mundur video
+      seekBar.addEventListener('input', (e) => {
+        e.stopPropagation();
+        if (video.duration) {
+          video.currentTime = (seekBar.value / 100) * video.duration;
+          timeLabel.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+        }
+      });
+
+      video.addEventListener('loadedmetadata', updateTime);
+      video.addEventListener('timeupdate', updateTime);
       video.addEventListener('play', () => slot.classList.add('is-playing'));
       video.addEventListener('pause', () => slot.classList.remove('is-playing'));
       video.addEventListener('ended', () => slot.classList.remove('is-playing'));
