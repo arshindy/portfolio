@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -78,114 +77,20 @@
       background: rgba(255, 255, 255, 0.08);
     }
 
-    /* Solid #000 video overlay slot */
+    /* YouTube embed video slot */
     .video-slot {
       position: absolute;
       overflow: hidden;
       border-radius: 0;
       background: #000000;
       z-index: 3;
-      cursor: pointer;
     }
 
-    .video-slot video {
+    .video-slot iframe {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      display: block;
-      background: #000000;
       border: 0;
-    }
-
-    /* Centered custom Play button */
-    .play-btn {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(0, 0, 0, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding-left: 4px;
-      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
-      z-index: 4;
-    }
-
-    .play-btn:hover {
-      background: rgba(0, 0, 0, 0.78);
-      transform: translate(-50%, -50%) scale(1.06);
-    }
-
-    .video-slot.is-playing .play-btn {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* Minimal bottom progress bar + time display (no fullscreen) */
-    .video-controls {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 18px 10px 8px;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      z-index: 5;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-      cursor: default;
-    }
-
-    .video-slot:hover .video-controls,
-    .video-slot:not(.is-playing) .video-controls {
-      opacity: 1;
-    }
-
-    .seek-bar {
-      -webkit-appearance: none;
-      appearance: none;
-      flex: 1;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.35);
-      border-radius: 999px;
-      cursor: pointer;
-      outline: none;
-    }
-
-    .seek-bar::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #FF4D00;
-      cursor: pointer;
-    }
-
-    .seek-bar::-moz-range-thumb {
-      width: 11px;
-      height: 11px;
-      border: none;
-      border-radius: 50%;
-      background: #FF4D00;
-      cursor: pointer;
-    }
-
-    .time-label {
-      font-family: 'Courier New', monospace;
-      font-size: 10px;
-      color: #FFFFFF;
-      white-space: nowrap;
-      letter-spacing: 0.04em;
-      user-select: none;
+      display: block;
     }
 
     /* Bottom-center floating navigation HUD (enlarged) */
@@ -234,14 +139,14 @@
 
   <main class="deck" id="deck">
     <!-- SLIDES 01 - 03 -->
-    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-1.jpg" alt="Slide 01" /></div></section>
-    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-2.jpg" alt="Slide 02" /></div></section>
-    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-3.jpg" alt="Slide 03" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-01.jpg" alt="Slide 01" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-02.jpg" alt="Slide 02" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-03.jpg" alt="Slide 03" loading="lazy" /></div></section>
 
     <!-- SLIDE 04: TABLE OF CONTENTS (6 transparent clickable boxes) -->
     <section class="slide" id="slide-04">
       <div class="slide-stage">
-        <img class="slide-img" src="slides/slide-4.jpg" alt="Slide 04 — Table of Contents" loading="lazy" />
+        <img class="slide-img" src="slides/slide-04.jpg" alt="Slide 04 — Table of Contents" loading="lazy" />
         <!-- 01 / PITCH DECK -->
         <button class="toc-link" type="button" onclick="goToSlide(5)" aria-label="01 Pitch Deck"
                 style="top: 31.2%; left: 2.5%; width: 62.6%; height: 10.3%;"></button>
@@ -264,107 +169,65 @@
     </section>
 
     <!-- SLIDES 05 - 10 -->
-    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-5.jpg" alt="Slide 05" loading="lazy" /></div></section>
-    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-6.jpg" alt="Slide 06" loading="lazy" /></div></section>
-    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-7.jpg" alt="Slide 07" loading="lazy" /></div></section>
-    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-8.jpg" alt="Slide 08" loading="lazy" /></div></section>
-    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-9.jpg" alt="Slide 09" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-05.jpg" alt="Slide 05" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-06.jpg" alt="Slide 06" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-07.jpg" alt="Slide 07" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-08.jpg" alt="Slide 08" loading="lazy" /></div></section>
+    <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-09.jpg" alt="Slide 09" loading="lazy" /></div></section>
     <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-10.jpg" alt="Slide 10 — DMBS" loading="lazy" /></div></section>
 
-    <!-- SLIDE 11: YAMAHA — VIDEO PRODUCTION (3 solid vertical video slots) -->
+    <!-- SLIDE 11: YAMAHA — VIDEO PRODUCTION (3 YouTube Shorts) -->
     <section class="slide" id="slide-11">
       <div class="slide-stage">
         <img class="slide-img" src="slides/slide-11.jpg" alt="Slide 11 — Video Production" loading="lazy" />
         <div class="video-slot" style="top: 20.2%; left: 41.0%; width: 19.0%; height: 59.4%; border-radius: 4px;">
-          <video playsinline preload="none">
-            <source src="videos/video_1.mp4" type="video/mp4" />
-          </video>
-          <button class="play-btn" type="button" aria-label="Play video">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
-          </button>
-          <div class="video-controls">
-            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
-            <span class="time-label">0:00 / 0:00</span>
-          </div>
+          <iframe src="https://www.youtube.com/embed/grzeV6cHBIg?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 1" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
         </div>
         <div class="video-slot" style="top: 20.2%; left: 60.3%; width: 19.0%; height: 59.4%; border-radius: 4px;">
-          <video playsinline preload="none">
-            <source src="videos/video_2.mp4" type="video/mp4" />
-          </video>
-          <button class="play-btn" type="button" aria-label="Play video">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
-          </button>
-          <div class="video-controls">
-            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
-            <span class="time-label">0:00 / 0:00</span>
-          </div>
+          <iframe src="https://www.youtube.com/embed/wPMCsr_cJn0?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 2" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
         </div>
         <div class="video-slot" style="top: 20.2%; left: 79.6%; width: 19.0%; height: 59.4%; border-radius: 4px;">
-          <video playsinline preload="none">
-            <source src="videos/video_3.mp4" type="video/mp4" />
-          </video>
-          <button class="play-btn" type="button" aria-label="Play video">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
-          </button>
-          <div class="video-controls">
-            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
-            <span class="time-label">0:00 / 0:00</span>
-          </div>
+          <iframe src="https://www.youtube.com/embed/GqgvI74Ot4E?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 3" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 12: MOTION GRAPHIC (4 flush solid vertical video slots) -->
+    <!-- SLIDE 12: MOTION GRAPHIC (4 YouTube Shorts) -->
     <section class="slide" id="slide-12">
       <div class="slide-stage">
         <img class="slide-img" src="slides/slide-12.jpg" alt="Slide 12 — Motion Graphic" loading="lazy" />
         <div class="video-slot" style="top: 28.6%; left: 8.0%; width: 20.5%; height: 64.5%; border-radius: 0;">
-          <video playsinline preload="none">
-            <source src="videos/video_4.mp4" type="video/mp4" />
-          </video>
-          <button class="play-btn" type="button" aria-label="Play video">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
-          </button>
-          <div class="video-controls">
-            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
-            <span class="time-label">0:00 / 0:00</span>
-          </div>
+          <iframe src="https://www.youtube.com/embed/pmbY_V4BmRY?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 4" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
         </div>
         <div class="video-slot" style="top: 28.6%; left: 29.1%; width: 20.5%; height: 64.5%; border-radius: 0;">
-          <video playsinline preload="none">
-            <source src="videos/video_5.mp4" type="video/mp4" />
-          </video>
-          <button class="play-btn" type="button" aria-label="Play video">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
-          </button>
-          <div class="video-controls">
-            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
-            <span class="time-label">0:00 / 0:00</span>
-          </div>
+          <iframe src="https://www.youtube.com/embed/xkMOcTgwm78?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 5" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
         </div>
         <div class="video-slot" style="top: 28.6%; left: 50.2%; width: 20.5%; height: 64.5%; border-radius: 0;">
-          <video playsinline preload="none">
-            <source src="videos/video_6.mp4" type="video/mp4" />
-          </video>
-          <button class="play-btn" type="button" aria-label="Play video">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
-          </button>
-          <div class="video-controls">
-            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
-            <span class="time-label">0:00 / 0:00</span>
-          </div>
+          <iframe src="https://www.youtube.com/embed/pDuQtkLtmuc?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 6" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
         </div>
         <div class="video-slot" style="top: 28.6%; left: 71.3%; width: 20.5%; height: 64.5%; border-radius: 0;">
-          <video playsinline preload="none">
-            <source src="videos/video_7.mp4" type="video/mp4" />
-          </video>
-          <button class="play-btn" type="button" aria-label="Play video">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
-          </button>
-          <div class="video-controls">
-            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
-            <span class="time-label">0:00 / 0:00</span>
-          </div>
+          <iframe src="https://www.youtube.com/embed/G9yF5h_3l0M?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 7" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
         </div>
       </div>
     </section>
@@ -375,59 +238,41 @@
     <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-15.jpg" alt="Slide 15" loading="lazy" /></div></section>
     <section class="slide"><div class="slide-stage"><img class="slide-img" src="slides/slide-16.jpg" alt="Slide 16" loading="lazy" /></div></section>
 
-    <!-- SLIDE 17: WEBSITE DESIGN -->
+    <!-- SLIDE 17: WEBSITE DESIGN (YouTube) -->
     <section class="slide" id="slide-17">
       <div class="slide-stage">
         <img class="slide-img" src="slides/slide-17.jpg" alt="Slide 17 — Website Design" loading="lazy" />
         <div class="video-slot" style="top: 26.8%; left: 45.0%; width: 45.8%; height: 46.9%; border-radius: 0; background: #000;">
-          <video muted playsinline preload="none" style="object-fit: cover;">
-            <source src="videos/video_8.mp4" type="video/mp4" />
-          </video>
-          <button class="play-btn" type="button" aria-label="Play video">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
-          </button>
-          <div class="video-controls">
-            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
-            <span class="time-label">0:00 / 0:00</span>
-          </div>
+          <iframe src="https://www.youtube.com/embed/NjIZVG3o6Pw?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 8" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 18: WEBSITE DESIGN -->
+    <!-- SLIDE 18: WEBSITE DESIGN (YouTube) -->
     <section class="slide" id="slide-18">
       <div class="slide-stage">
         <img class="slide-img" src="slides/slide-18.jpg" alt="Slide 18 — Website Design" loading="lazy" />
         <div class="video-slot" style="top: 26.8%; left: 45.0%; width: 45.8%; height: 46.9%; border-radius: 0; background: #000;">
-          <video muted playsinline preload="none" style="object-fit: cover;">
-            <source src="videos/video_9.mp4" type="video/mp4" />
-          </video>
-          <button class="play-btn" type="button" aria-label="Play video">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
-          </button>
-          <div class="video-controls">
-            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
-            <span class="time-label">0:00 / 0:00</span>
-          </div>
+          <iframe src="https://www.youtube.com/embed/7iDr3pxIbDM?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 9" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 19: WEBSITE DESIGN -->
+    <!-- SLIDE 19: WEBSITE DESIGN (YouTube) -->
     <section class="slide" id="slide-19">
       <div class="slide-stage">
         <img class="slide-img" src="slides/slide-19.jpg" alt="Slide 19 — Website Design" loading="lazy" />
         <div class="video-slot" style="top: 26.8%; left: 45.0%; width: 45.8%; height: 46.9%; border-radius: 0; background: #000;">
-          <video muted playsinline preload="none" style="object-fit: cover;">
-            <source src="videos/video_10.mp4" type="video/mp4" />
-          </video>
-          <button class="play-btn" type="button" aria-label="Play video">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><polygon points="6,4 20,12 6,20"></polygon></svg>
-          </button>
-          <div class="video-controls">
-            <input type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
-            <span class="time-label">0:00 / 0:00</span>
-          </div>
+          <iframe src="https://www.youtube.com/embed/mmHUeQkLZT0?rel=0&modestbranding=1&playsinline=1"
+                  title="Video 10" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
         </div>
       </div>
     </section>
@@ -493,63 +338,6 @@
         e.preventDefault();
         go(-1);
       }
-    });
-
-    // Helper format detik ke m:ss
-    function formatTime(sec) {
-      if (!isFinite(sec)) return '0:00';
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${m}:${String(s).padStart(2, '0')}`;
-    }
-
-    // Custom centered Play/Pause + seek bar + auto-pause video lain (no fullscreen)
-    const allVideos = document.querySelectorAll('.video-slot video');
-    document.querySelectorAll('.video-slot').forEach((slot) => {
-      const video = slot.querySelector('video');
-      const btn = slot.querySelector('.play-btn');
-      const controls = slot.querySelector('.video-controls');
-      const seekBar = slot.querySelector('.seek-bar');
-      const timeLabel = slot.querySelector('.time-label');
-
-      const updateTime = () => {
-        if (!video.duration) return;
-        seekBar.value = (video.currentTime / video.duration) * 100;
-        timeLabel.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
-      };
-
-      const togglePlay = () => {
-        if (video.paused) {
-          allVideos.forEach((v) => {
-            if (v !== video) v.pause();
-          });
-          video.play();
-        } else {
-          video.pause();
-        }
-      };
-
-      slot.addEventListener('click', togglePlay);
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        togglePlay();
-      });
-
-      controls.addEventListener('click', (e) => e.stopPropagation());
-
-      seekBar.addEventListener('input', (e) => {
-        e.stopPropagation();
-        if (video.duration) {
-          video.currentTime = (seekBar.value / 100) * video.duration;
-          timeLabel.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
-        }
-      });
-
-      video.addEventListener('loadedmetadata', updateTime);
-      video.addEventListener('timeupdate', updateTime);
-      video.addEventListener('play', () => slot.classList.add('is-playing'));
-      video.addEventListener('pause', () => slot.classList.remove('is-playing'));
-      video.addEventListener('ended', () => slot.classList.remove('is-playing'));
     });
 
     updateCounter();
