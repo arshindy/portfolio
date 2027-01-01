@@ -89,7 +89,7 @@
       color: rgba(255, 255, 255, 0.16);
     }
 
-    /* 1920x1080 stage with soft white shadow */
+    /* 1920x1080 stage (ringan di HP tanpa box-shadow berat) */
     .slide-stage {
       position: relative;
       width: 100%;
@@ -97,8 +97,14 @@
       background-size: contain;
       background-position: center;
       background-repeat: no-repeat;
-      box-shadow: 0 18px 48px rgba(255, 255, 255, 0.22), 0 0 24px rgba(255, 255, 255, 0.14);
+      box-shadow: none;
       z-index: 1;
+    }
+
+    @media (min-width: 768px) {
+      .slide-stage {
+        box-shadow: 0 18px 48px rgba(255, 255, 255, 0.22), 0 0 24px rgba(255, 255, 255, 0.14);
+      }
     }
 
     /* PDF.js rendered canvas */
@@ -749,11 +755,12 @@
       video.addEventListener('ended', () => slot.classList.remove('is-playing'));
     });
 
-    // PDF.js Auto-Renderer dengan Lazy Loading (hemat RAM untuk browser IG / HP)
+    // PDF.js Auto-Renderer hemat memori (anti-blank saat scroll cepat di browser IG)
     const isMobile = window.innerWidth < 768;
     const renderScale = isMobile ? 0.9 : 1.4;
     let pdfDoc = null;
     const renderedPages = new Set();
+    let scrollRenderTimer = null;
 
     async function renderSingleSlide(pageNum) {
       if (!pdfDoc || renderedPages.has(pageNum) || pageNum > slides.length) return;
@@ -771,18 +778,40 @@
       }
     }
 
-    const slideObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const idx = slides.indexOf(entry.target);
-          if (idx !== -1) {
-            renderSingleSlide(idx + 1);
-            if (idx > 0) renderSingleSlide(idx);
-            if (idx + 2 <= slides.length) renderSingleSlide(idx + 2);
+    function clearDistantCanvases(activePageNum) {
+      slides.forEach((slide, i) => {
+        const pageNum = i + 1;
+        if (Math.abs(pageNum - activePageNum) > 4 && renderedPages.has(pageNum)) {
+          const canvas = slide.querySelector('.slide-canvas');
+          if (canvas) {
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            canvas.width = 0;
+            canvas.height = 0;
           }
+          renderedPages.delete(pageNum);
         }
       });
-    }, { rootMargin: '600px 0px' });
+    }
+
+    function scheduleVisibleRender() {
+      clearTimeout(scrollRenderTimer);
+      scrollRenderTimer = setTimeout(() => {
+        const idx = currentIndex();
+        const activePage = idx + 1;
+        renderSingleSlide(activePage);
+        if (activePage + 1 <= slides.length) renderSingleSlide(activePage + 1);
+        clearDistantCanvases(activePage);
+      }, 120);
+    }
+
+    const slideObserver = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        scheduleVisibleRender();
+      }
+    }, { rootMargin: '150px 0px' });
+
+    window.addEventListener('scroll', scheduleVisibleRender, { passive: true });
 
     // Permanently auto-load 'portfolio.pdf' on page load
     window.addEventListener('DOMContentLoaded', async () => {
